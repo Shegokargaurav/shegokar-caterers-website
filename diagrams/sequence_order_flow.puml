@@ -1,0 +1,22 @@
+@startuml
+actor Customer
+participant Frontend
+participant Backend
+participant DB
+participant PaymentGateway
+participant Kitchen
+
+Customer -> Frontend: Create order (customer + items)
+Frontend -> Backend: POST /api/orders {customer, items, total}
+Backend -> DB: INSERT customers / orders / order_items
+DB --> Backend: order_id
+Backend --> Frontend: 201 Created {order_id, payment_intent}
+Frontend -> PaymentGateway: Collect payment (checkout)
+PaymentGateway --> Frontend: payment result (client)
+PaymentGateway -> Backend: webhook /payment (succeeded)
+Backend -> DB: UPDATE orders.payment_status = 'paid', orders.status='confirmed'
+Backend -> Kitchen: notify new order (websocket)
+Kitchen --> Backend: update status (preparing/ready)
+Backend -> DB: UPDATE orders.status
+Backend --> Frontend: notify status update (websocket)
+@enduml
