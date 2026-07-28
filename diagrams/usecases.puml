@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+actor Customer
+actor Admin
+actor KitchenStaff as Kitchen
+actor PaymentGateway as PG
+
+rectangle "Shegokar Caterers System" {
+  Customer -- (Browse Menu)
+  Customer -- (Place Order)
+  Customer -- (Checkout / Pay)
+  Customer -- (Track Order Status)
+
+  Admin -- (Manage Menu)
+  Admin -- (Manage Inventory)
+  Admin -- (View Reports)
+
+  Kitchen -- (View & Update Orders)
+
+  (Place Order) .> (Checkout / Pay) : include
+  (Checkout / Pay) .> (Generate Invoice) : include
+  (Place Order) .> (Generate Invoice) : include
+  (Generate Invoice) .> PG : <<uses>>
+}
+@enduml

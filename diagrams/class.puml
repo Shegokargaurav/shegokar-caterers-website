@@ -1,0 +1,55 @@
+@startuml
+class Customer {
+  +id: int
+  +name: string
+  +email: string
+  +phone: string
+  +address: string
+}
+
+class MenuItem {
+  +id: int
+  +name: string
+  +description: string
+  +price: decimal
+  +available: bool
+  +category: string
+}
+
+class Order {
+  +id: int
+  +customer_id: int
+  +total: decimal
+  +status: string
+  +payment_status: string
+  +created_at: datetime
+}
+
+class OrderItem {
+  +id: int
+  +order_id: int
+  +menu_item_id: int
+  +quantity: int
+  +unit_price: decimal
+}
+
+class Payment {
+  +id: int
+  +order_id: int
+  +amount: decimal
+  +provider: string
+  +status: string
+}
+
+class InventoryItem {
+  +id: int
+  +name: string
+  +quantity: int
+}
+
+Customer "1" -- "*" Order
+Order "1" -- "*" OrderItem
+OrderItem "*" -- "1" MenuItem
+Order "1" -- "0..1" Payment
+MenuItem "0..1" -- "*" InventoryItem
+@enduml
